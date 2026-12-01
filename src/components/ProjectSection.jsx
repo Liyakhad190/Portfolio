@@ -4,13 +4,14 @@ import { motion, AnimatePresence, useTime, useTransform, useInView } from "frame
 import {
   FaExternalLinkAlt, FaReact, FaNodeJs, FaHtml5, FaCss3Alt,
   FaJsSquare, FaTools, FaFigma, FaGithub, FaTimes, FaDownload,
-  FaChevronLeft, FaChevronRight, FaCube
+  FaChevronLeft, FaChevronRight
 } from 'react-icons/fa';
 import {
   SiTailwindcss, SiNextdotjs, SiVercel, SiMongodb,
   SiExpress, SiSupabase, SiNetlify, SiFramer, SiAndroidstudio
 } from 'react-icons/si';
 import antigravityIcon from '../assets/images/antigravity-icon.png';
+import splineIcon from '../assets/images/spline-icon.png';
 import { PiCodeBold } from "react-icons/pi";
 import { VscCode } from "react-icons/vsc";
 import { LuBadge } from "react-icons/lu";
@@ -51,7 +52,7 @@ const techStack = {
     { name: "Vercel", level: 85, icon: <SiVercel className="dark:text-white text-slate-900" /> },
     { name: "Figma", level: 75, icon: <FaFigma className="text-[#F24E1E]" /> },
     { name: "Netlify", level: 85, icon: <SiNetlify className="text-[#00C7B7]" /> },
-    { name: "Spline", level: 70, icon: <FaCube className="dark:text-white text-slate-900" /> },
+    { name: "Spline", level: 70, icon: <img src={splineIcon} alt="Spline" loading="lazy" decoding="async" className="w-28 h-28 object-contain rounded-xl" /> },
     { name: "VS Code", level: 95, icon: <VscCode className="text-[#007ACC]" /> },
     { name: "Google Android Studio", level: 75, icon: <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Android_Studio_icon_%282023%29.svg" alt="Android Studio" loading="lazy" decoding="async" className="w-6 h-6 object-contain" /> },
     { name: "Antigravity", level: 100, icon: <img src={antigravityIcon} alt="Antigravity" loading="lazy" decoding="async" className="w-14 h-14 object-contain rounded-xl" /> },
