@@ -52,7 +52,7 @@ const techStack = {
     { name: "Vercel", level: 85, icon: <SiVercel className="dark:text-white text-slate-900" /> },
     { name: "Figma", level: 75, icon: <FaFigma className="text-[#F24E1E]" /> },
     { name: "Netlify", level: 85, icon: <SiNetlify className="text-[#00C7B7]" /> },
-    { name: "Spline", level: 70, icon: <img src={splineIcon} alt="Spline" loading="lazy" decoding="async" className="w-28 h-28 object-contain rounded-xl" /> },
+    { name: "Spline", level: 70, icon: <img src={splineIcon} alt="Spline" loading="lazy" decoding="async" className="w-20 h-20 object-contain rounded-xl" /> },
     { name: "VS Code", level: 95, icon: <VscCode className="text-[#007ACC]" /> },
     { name: "Google Android Studio", level: 75, icon: <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Android_Studio_icon_%282023%29.svg" alt="Android Studio" loading="lazy" decoding="async" className="w-6 h-6 object-contain" /> },
     { name: "Antigravity", level: 100, icon: <img src={antigravityIcon} alt="Antigravity" loading="lazy" decoding="async" className="w-14 h-14 object-contain rounded-xl" /> },
