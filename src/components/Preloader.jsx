@@ -1,11 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Instagram } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 import bangzenLogo from '../assets/images/BGZENBGIJObulat.png';
 import CountUp from './CountUp';
 
 const SHOW_MS = 3800;
-const FADE_MS = 600;
+const FADE_MS = 350;
+const COMPLETE_HOLD_MS = 120;
+const PROGRESS_MS = SHOW_MS - FADE_MS - COMPLETE_HOLD_MS;
 // Social icons appear smoothly alongside progress bar
 const SOCIAL_DELAY_S = 0.2;
 
@@ -173,11 +175,11 @@ const Preloader = ({ onFinished }) => {
   }, [onFinished]);
 
   const handleCountEnd = () => {
-    // Show "100%" for 600ms so user clearly sees it, then fade out
+    // Briefly show "100%" before handing off to the page.
     setTimeout(() => {
       setFadeOut(true);
       setTimeout(onFinished, FADE_MS);
-    }, 600);
+    }, COMPLETE_HOLD_MS);
   };
 
   return (
@@ -203,7 +205,7 @@ const Preloader = ({ onFinished }) => {
                 <CountUp
                   from={0}
                   to={100}
-                  duration={(SHOW_MS - FADE_MS) / 1000}
+                  duration={PROGRESS_MS / 1000}
                   className="text-8xl font-mono font-bold text-slate-200 tabular-nums text-center tracking-tighter"
                   onEnd={handleCountEnd}
                 />
@@ -217,10 +219,10 @@ const Preloader = ({ onFinished }) => {
                 transition={{ duration: 0.4, delay: 0.3 }}
                 className="w-full"
               >
-                <LoadingBar duration={SHOW_MS - FADE_MS} />
+                <LoadingBar duration={PROGRESS_MS} />
               </motion.div>
 
-              {/* Social icons — appear exactly at 70 % progress */}
+              {/* Social icons */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -234,10 +236,6 @@ const Preloader = ({ onFinished }) => {
                 <a href="https://www.linkedin.com/in/liyakhad-ali-780a3132a" target="_blank" rel="noopener noreferrer"
                   className="dark:text-slate-400 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-all duration-300 hover:scale-125">
                   <Linkedin size={32} />
-                </a>
-                <a href="https://www.instagram.com/zainahmadf" target="_blank" rel="noopener noreferrer"
-                  className="dark:text-slate-400 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-all duration-300 hover:scale-125">
-                  <Instagram size={32} />
                 </a>
               </motion.div>
 

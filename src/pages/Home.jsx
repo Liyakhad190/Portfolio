@@ -86,7 +86,7 @@ const Home = () => {
                     <motion.h1
                         initial={{ opacity: 0, x: -60 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}
+                        transition={{ duration: 0.45, ease: "easeOut" }}
                         className="text-3xl sm:text-4xl font-moderniz font-bold leading-tight select-none main-heading"
                         style={{
                             color: theme === 'dark' ? "#ffffff" : "#0f172a"
@@ -96,7 +96,7 @@ const Home = () => {
                         <span style={{ display: 'block', marginTop: '0.4em' }}>PORTFOLIO</span>
                     </motion.h1>
 
-                    <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.4, ease: "easeOut" }}>
+                    <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}>
                         <RotatingText
                             texts={['Full Stack Developer', 'UI/UX Designer']}
                             mainClassName="text-xl lg:text-3xl font-cascadia font-bold dark:text-white text-slate-800"
@@ -110,13 +110,13 @@ const Home = () => {
                             rotationInterval={3000}
                         />
                     </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.55, ease: "easeOut" }}>
-                        <TextGenerateEffect words={'I am an AI & ML Engineering student passionate about AI, Machine Learning, IOT, and Full Stack development. I love building intelligent systems and modern digital solutions.'} />
+                    <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.16, ease: "easeOut" }}>
+                        <TextGenerateEffect words={'I am an AI & ML Engineering student passionate about AI, Machine Learning, IOT, and Full Stack development. I love building intelligent systems and modern digital solutions.'} filter={false} />
                     </motion.div>
-                    <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.7, ease: "easeOut" }}>
+                    <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, delay: 0.24, ease: "easeOut" }}>
                         <Skills />
                     </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.0, ease: "easeOut" }} className="flex flex-row gap-4 mt-8 flex-wrap">
+                    <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.32, ease: "easeOut" }} className="flex flex-row gap-4 mt-8 flex-wrap">
                         <a href="https://github.com/Liyakhad190" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="group relative flex h-12 w-12 items-center justify-center rounded-full border dark:border-white/20 border-slate-200 dark:bg-white/5 bg-white transition-all duration-300 hover:border-white/60 dark:hover:bg-white/10 hover:shadow-md dark:hover:shadow-[0_0_20px_2px_rgba(255,255,255,0.25)] hover:scale-110 active:scale-90">
                             <FaGithub className="h-6 w-6 dark:text-slate-300 text-slate-600 transition-all duration-300 dark:group-hover:text-white" />
                         </a>

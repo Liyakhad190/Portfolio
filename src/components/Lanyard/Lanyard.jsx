@@ -5,6 +5,7 @@ import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphe
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 import * as THREE from 'three';
 import IdCard from './IdCard';
+import { isActivelyScrolling, onScrollStateChange } from '../../lib/scrollIdle';
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
@@ -37,6 +38,11 @@ class LanyardErrorBoundary extends Component {
 
 export default function Lanyard({ containerRef, position = [0, 0, 15], gravity = [0, -40, 0], fov = 18, transparent = true, visible = true }) {
   const [ready, setReady] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(isActivelyScrolling);
+
+  useEffect(() => onScrollStateChange(setIsScrolling), []);
+
+  const shouldRender = visible && !isScrolling;
 
   return (
     <LanyardErrorBoundary>
@@ -46,7 +52,7 @@ export default function Lanyard({ containerRef, position = [0, 0, 15], gravity =
         <Canvas
           dpr={[1, 1.5]}
           performance={{ min: 0.5 }}
-          frameloop={visible ? "always" : "never"}
+          frameloop={shouldRender ? "always" : "never"}
           camera={{ position: position, fov: fov }}
           gl={{ alpha: transparent, antialias: false, powerPreference: "high-performance" }}
           style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
@@ -55,9 +61,9 @@ export default function Lanyard({ containerRef, position = [0, 0, 15], gravity =
           }}
         >
           <ambientLight intensity={Math.PI} />
-          <Physics gravity={gravity} timeStep={1 / 60} paused={!visible}>
+          <Physics gravity={gravity} timeStep={1 / 60} paused={!shouldRender}>
             <Suspense fallback={null}>
-              <Band visible={visible} onReady={() => setReady(true)} containerRef={containerRef} fov={fov} />
+              <Band visible={shouldRender} onReady={() => setReady(true)} containerRef={containerRef} fov={fov} />
             </Suspense>
           </Physics>
           <Environment blur={0.75} resolution={256}>

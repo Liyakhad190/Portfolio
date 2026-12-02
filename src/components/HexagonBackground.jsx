@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { isActivelyScrolling } from '../lib/scrollIdle';
+import { isActivelyScrolling, onScrollStateChange } from '../lib/scrollIdle';
 
 const HexagonBackground = () => {
   const canvasRef = useRef(null);
@@ -117,7 +117,7 @@ const HexagonBackground = () => {
     let lastDrawWasActive = true;
 
     const start = () => {
-      if (running) return;
+      if (running || isActivelyScrolling()) return;
       running = true;
       lastTime = 0;
       animationFrameId = requestAnimationFrame(animate);
@@ -141,11 +141,6 @@ const HexagonBackground = () => {
         // A full-screen canvas blit per frame is the most expensive thing in the
         // page, and it is always on screen — so it must not compete with the
         // scroll. It repaints itself the moment scrolling stops.
-        if (isActivelyScrolling()) {
-          animationFrameId = requestAnimationFrame(animate);
-          return;
-        }
-
         let needsDraw = false;
 
         // Row/col window of cells that can be within the interaction radius.
@@ -280,6 +275,16 @@ const HexagonBackground = () => {
       if (document.hidden) stop();
       else start();
     };
+    const unsubscribeScroll = onScrollStateChange((scrolling) => {
+      if (scrolling) {
+        stop();
+      } else if (
+        lit.length > 0 ||
+        (mouse.x >= 0 && mouse.y >= 0 && mouse.x <= width && mouse.y <= height)
+      ) {
+        start();
+      }
+    });
 
     window.addEventListener('resize', resize);
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
@@ -296,6 +301,7 @@ const HexagonBackground = () => {
     // Do NOT call start() eagerly here — wait for real user interaction.
 
     return () => {
+      unsubscribeScroll();
       stop();
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);

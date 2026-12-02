@@ -6,7 +6,7 @@ const TextGenerateEffect = ({
   words,
   className,
   filter = true,
-  duration = 0.5,
+  duration = 0.25,
 }) => {
   const [scope, animate] = useAnimate();
   let wordsArray = words.split(" ");
@@ -20,10 +20,10 @@ const TextGenerateEffect = ({
       },
       {
         duration: duration,
-        delay: stagger(0.2),
+        delay: stagger(0.02),
       }
     );
-  }, [scope.current]);
+  }, [animate, duration, filter]);
 
   const renderWords = () => {
     return (

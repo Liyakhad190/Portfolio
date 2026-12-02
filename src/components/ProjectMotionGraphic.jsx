@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { isActivelyScrolling } from '../lib/scrollIdle';
+import { isActivelyScrolling, onScrollStateChange } from '../lib/scrollIdle';
 
 const ProjectMotionGraphic = ({ title, isHovered }) => {
   const canvasRef = useRef(null);
@@ -990,14 +990,6 @@ const ProjectMotionGraphic = ({ title, isHovered }) => {
     const FRAME_MS = 1000 / FPS_CAP;
 
     const animate = (timestamp) => {
-      // Pausing mid-scroll keeps these canvases from competing with the scroll
-      // itself, which is what the old (never-set) window.isScrolling check
-      // was meant to do.
-      if (isActivelyScrolling()) {
-        animationFrameId = requestAnimationFrame(animate);
-        return;
-      }
-
       // Throttle frame rate
       if (timestamp - lastFrame < FRAME_MS) {
         animationFrameId = requestAnimationFrame(animate);
@@ -1021,6 +1013,7 @@ const ProjectMotionGraphic = ({ title, isHovered }) => {
     // whole setup effect (which would rebuild every particle array).
     loopControlRef.current = {
       start: () => {
+        if (isActivelyScrolling()) return;
         if (animationFrameId == null) {
           lastFrame = 0;
           animationFrameId = requestAnimationFrame(animate);
@@ -1031,9 +1024,14 @@ const ProjectMotionGraphic = ({ title, isHovered }) => {
         animationFrameId = null;
       },
     };
+    const unsubscribeScroll = onScrollStateChange((scrolling) => {
+      if (scrolling) loopControlRef.current?.stop();
+      else if (isHoveredRef.current) loopControlRef.current?.start();
+    });
     if (isHoveredRef.current) loopControlRef.current.start();
 
     return () => {
+      unsubscribeScroll();
       loopControlRef.current = null;
       cancelAnimationFrame(animationFrameId);
       resizeObserver.disconnect();
