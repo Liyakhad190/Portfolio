@@ -44,11 +44,11 @@ export default function Lanyard({ containerRef, position = [0, 0, 15], gravity =
         className={`absolute top-0 left-1/2 -translate-x-1/2 w-screen h-screen z-30 pointer-events-none transition-opacity duration-500 ${ready && visible ? 'opacity-100' : 'opacity-0'}`}
       >
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, 2]}
           performance={{ min: 0.5 }}
           frameloop={visible ? "always" : "never"}
           camera={{ position: position, fov: fov }}
-          gl={{ alpha: transparent, antialias: false, powerPreference: "high-performance" }}
+          gl={{ alpha: transparent, antialias: true, powerPreference: "high-performance" }}
           style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
           onCreated={({ gl }) => {
             gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1);
@@ -107,6 +107,7 @@ function Band({ maxSpeed = 50, minSpeed = 0, visible = true, onReady, containerR
 
   const cardTexture = useTexture(cardTexturePath);
   cardTexture.flipY = false;
+  cardTexture.anisotropy = 16;
   cardTexture.wrapS = cardTexture.wrapT = THREE.ClampToEdgeWrapping;
   cardTexture.colorSpace = THREE.SRGBColorSpace;
 
