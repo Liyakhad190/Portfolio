@@ -12,8 +12,8 @@ import {
 } from 'react-icons/si';
 import antigravityIcon from '../assets/images/antigravity-icon.png';
 import splineIcon from '../assets/images/spline-icon.png';
+import vscodeIcon from '../assets/images/vscode-icon.png';
 import { PiCodeBold } from "react-icons/pi";
-import { VscCode } from "react-icons/vsc";
 import { LuBadge } from "react-icons/lu";
 import { LiaLayerGroupSolid } from "react-icons/lia";
 import { useNavbar } from '../contexts/NavbarContext';
@@ -53,7 +53,7 @@ const techStack = {
     { name: "Figma", level: 75, icon: <FaFigma className="text-[#F24E1E]" /> },
     { name: "Netlify", level: 85, icon: <SiNetlify className="text-[#00C7B7]" /> },
     { name: "Spline", level: 70, icon: <img src={splineIcon} alt="Spline" loading="lazy" decoding="async" className="w-20 h-20 object-contain rounded-xl" /> },
-    { name: "VS Code", level: 95, icon: <VscCode className="text-[#007ACC]" /> },
+    { name: "VS Code", level: 95, icon: <img src={vscodeIcon} alt="VS Code" loading="lazy" decoding="async" className="w-14 h-14 object-contain" /> },
     { name: "Google Android Studio", level: 75, icon: <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Android_Studio_icon_%282023%29.svg" alt="Android Studio" loading="lazy" decoding="async" className="w-14 h-14 object-contain" /> },
     { name: "Antigravity", level: 100, icon: <img src={antigravityIcon} alt="Antigravity" loading="lazy" decoding="async" className="w-14 h-14 object-contain rounded-xl" /> },
   ],
