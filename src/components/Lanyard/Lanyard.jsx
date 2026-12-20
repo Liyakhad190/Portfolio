@@ -54,7 +54,7 @@ export default function Lanyard({ containerRef, position = [0, 0, 15], gravity =
             gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1);
           }}
         >
-          <ambientLight intensity={Math.PI} />
+          <ambientLight intensity={1.15} />
           <Physics gravity={gravity} timeStep={1 / 60} paused={!visible}>
             <Suspense fallback={null}>
               <Band visible={visible} onReady={() => setReady(true)} containerRef={containerRef} fov={fov} />
@@ -431,7 +431,8 @@ function Band({ maxSpeed = 50, minSpeed = 0, visible = true, onReady, containerR
               map-anisotropy={16} 
               clearcoat={0} 
               roughness={0.85} 
-              metalness={0.05} 
+              metalness={0.05}
+              envMapIntensity={0.35}
               side={THREE.DoubleSide} 
               transparent={true}
             />
