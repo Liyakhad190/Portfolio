@@ -353,11 +353,11 @@ const Contact = () => {
                       onHoverStart={() => setHoveredSocial(social.name)}
                       onHoverEnd={() => setHoveredSocial(null)}
                       initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
+                      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.4, delay: index * 0.08 } }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                      transition={{ duration: 0.15, ease: "easeOut" }}
                       whileHover={{ scale: 1.02, x: 10 }}
-                      className={`cursor-pointer group flex items-center gap-5 p-6 bg-gradient-to-r from-gray-800 to-gray-900 rounded-2xl text-white transition-all duration-300 ${social.hoverClass} hover:shadow-xl border border-gray-700/50`}
+                      className={`cursor-pointer group flex items-center gap-5 p-6 bg-gradient-to-r from-gray-800 to-gray-900 rounded-2xl text-white transition-colors duration-150 ${social.hoverClass} hover:shadow-xl border border-gray-700/50`}
                     >
                       <motion.div 
                         className="text-4xl"
@@ -368,7 +368,7 @@ const Contact = () => {
                           scale: 1,
                           rotate: 0
                         }}
-                        transition={{ duration: 0.6, type: "spring", bounce: 0.6 }}
+                        transition={{ duration: 0.35, type: "spring", bounce: 0.5 }}
                       >
                         {social.icon}
                       </motion.div>
@@ -376,7 +376,7 @@ const Contact = () => {
                         <span className="font-bold text-xl">{social.name}</span>
                         <p className="text-base opacity-90 mt-1">Follow me on {social.name}</p>
                       </div>
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-2xl">
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-2xl">
                         <FaReply className="rotate-180" />
                       </div>
                     </motion.div>
@@ -474,6 +474,7 @@ const Contact = () => {
               </div>
 
             {/* Comments Display */}
+            {comments.length > 0 && (
             <div className="space-y-6 pt-10 border-t dark:border-gray-800 border-gray-200">
               <h4 className="text-2xl font-bold dark:text-white text-gray-900 flex items-center gap-3">
                 <FaComment className="dark:text-white/60 text-gray-500 text-3xl" />
@@ -549,19 +550,13 @@ const Contact = () => {
                       </motion.div>
                     ))}
                   </AnimatePresence>
-
-                  {comments.length === 0 && (
-                    <div className="text-center py-16 text-gray-400">
-                      <FaComment className="text-6xl text-gray-400 mx-auto mb-6" />
-                      <p className="text-xl text-gray-500 font-cascadia">No comments yet. Be the first!</p>
-                    </div>
-                  )}
                 </div>
 
                 {/* ✨ Gradient Fade Effect */}
                 <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t dark:from-[#0a0a0a] from-slate-50 via-slate-50/60 dark:via-[#0a0a0a]/60 to-transparent pointer-events-none z-10 rounded-b-2xl" />
               </div>
             </div>
+            )}
           </motion.div>
         </div>
       </div>

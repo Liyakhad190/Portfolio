@@ -2,12 +2,10 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Github, Linkedin } from 'lucide-react';
 import bangzenLogo from '../assets/images/BGZENBGIJObulat.png';
-import CountUp from './CountUp';
 
-const SHOW_MS = 3800;
+const PROGRESS_MS = 2200;
+const COMPLETE_HOLD_MS = 300;
 const FADE_MS = 350;
-const COMPLETE_HOLD_MS = 120;
-const PROGRESS_MS = SHOW_MS - FADE_MS - COMPLETE_HOLD_MS;
 // Social icons appear smoothly alongside progress bar
 const SOCIAL_DELAY_S = 0.2;
 
@@ -127,9 +125,8 @@ const LogoWithRings = () => (
 );
 
 // ─── Progress bar + counter ──────────────────────────────────────────────────
-const LoadingBar = ({ duration }) => {
+const LoadingBar = ({ progress, duration }) => {
   const DURATION_S = (duration / 1000).toFixed(2);
-
 
   return (
     <div className="w-full flex flex-col items-center gap-3">
@@ -138,8 +135,8 @@ const LoadingBar = ({ duration }) => {
         {/* Fill */}
         <div className="absolute left-0 top-0 h-full rounded-full"
           style={{
+            width: `${progress}%`,
             background: 'linear-gradient(90deg, #475569, #cbd5e1, #475569)',
-            animation: `bar-fill ${DURATION_S}s cubic-bezier(0.3,0,0.6,1) forwards`,
           }}
         />
         {/* Shimmer */}
@@ -163,24 +160,43 @@ const LoadingBar = ({ duration }) => {
 
 // ─── Main Preloader ──────────────────────────────────────────────────────────
 const Preloader = ({ onFinished }) => {
+  const [progress, setProgress] = useState(0);
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    // Safety fallback: ensure preloader finishes smoothly and never delays the user
-    const timer = setTimeout(() => {
-      setFadeOut(true);
-      setTimeout(onFinished, FADE_MS);
-    }, 5200);
-    return () => clearTimeout(timer);
-  }, [onFinished]);
+    let rafId = null;
+    let holdTimer = null;
+    let finishTimer = null;
+    let startTime = null;
 
-  const handleCountEnd = () => {
-    // Briefly show "100%" before handing off to the page.
-    setTimeout(() => {
-      setFadeOut(true);
-      setTimeout(onFinished, FADE_MS);
-    }, COMPLETE_HOLD_MS);
-  };
+    const step = (timestamp) => {
+      if (startTime === null) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const t = Math.min(elapsed / PROGRESS_MS, 1);
+      // Smooth easeOutQuad so 95->100 finishes briskly without stalling
+      const eased = 1 - (1 - t) * (1 - t);
+      const nextProgress = t >= 1 ? 100 : Math.floor(eased * 100);
+      setProgress(nextProgress);
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        // Hold briefly at 100% before fading out to reveal the home page
+        holdTimer = setTimeout(() => {
+          setFadeOut(true);
+          finishTimer = setTimeout(onFinished, FADE_MS);
+        }, COMPLETE_HOLD_MS);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (holdTimer) clearTimeout(holdTimer);
+      if (finishTimer) clearTimeout(finishTimer);
+    };
+  }, [onFinished]);
 
   return (
     <>
@@ -202,13 +218,9 @@ const Preloader = ({ onFinished }) => {
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="flex items-center justify-center py-10"
               >
-                <CountUp
-                  from={0}
-                  to={100}
-                  duration={PROGRESS_MS / 1000}
-                  className="text-8xl font-mono font-bold text-slate-200 tabular-nums text-center tracking-tighter"
-                  onEnd={handleCountEnd}
-                />
+                <span className="text-8xl font-mono font-bold text-slate-200 tabular-nums text-center tracking-tighter">
+                  {progress}
+                </span>
                 <span className="text-8xl font-mono font-bold text-slate-200 tabular-nums text-center tracking-tighter">%</span>
               </motion.div>
 
@@ -219,7 +231,7 @@ const Preloader = ({ onFinished }) => {
                 transition={{ duration: 0.4, delay: 0.3 }}
                 className="w-full"
               >
-                <LoadingBar duration={PROGRESS_MS} />
+                <LoadingBar progress={progress} duration={PROGRESS_MS} />
               </motion.div>
 
               {/* Social icons */}

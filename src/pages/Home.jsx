@@ -70,13 +70,7 @@ const Home = () => {
     ];
 
     return (
-        <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
-            transition={{ duration: 0.5 }}
-            className="relative z-10 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto"
-        >
+        <div className="relative z-10 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto">
 
             {/* ── HERO SECTION ── */}
             <section id="home" className="relative flex flex-col md:flex-row items-center gap-10 pt-20 pb-16 lg:pt-0 lg:pb-20">
@@ -181,7 +175,7 @@ const Home = () => {
                             className="w-full md:w-[40%] flex justify-center"
                         >
                             <div className="w-full h-[410px] md:h-[490px] relative overflow-visible">
-                                {isSplineInView && hasLoadedSpline.current && (
+                                {hasLoadedSpline.current && (
                                     <Suspense fallback={Render3DFallback}>
                                         <Spline
                                             scene="https://prod.spline.design/FcZ66SFMX1YbF-0I/scene.splinecode"
@@ -274,7 +268,7 @@ const Home = () => {
             <footer className="py-12 pb-16 text-center text-gray-400 dark:bg-gradient-to-t dark:from-white/5 dark:to-transparent bg-gradient-to-t from-slate-100/50 to-transparent">
                 <div className="text-sm">© {new Date().getFullYear()} Liyakhad Ali. All rights reserved.</div>
             </footer>
-        </motion.div>
+        </div>
     );
 };
 
