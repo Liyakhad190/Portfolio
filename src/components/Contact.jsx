@@ -218,7 +218,6 @@ const Contact = () => {
       {/* Floating Elements */}
       <div className="absolute top-20 left-10 w-20 h-20 bg-white/8 rounded-full blur-xl animate-pulse"></div>
       <div className="absolute bottom-20 right-10 w-32 h-32 bg-white/5 rounded-full blur-xl animate-pulse delay-1000"></div>
-      <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-purple-500/10 rounded-full blur-xl animate-pulse delay-500"></div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Title */}
