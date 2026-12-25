@@ -126,21 +126,22 @@ const VariableProximity = forwardRef((props, ref) => {
     if (lastPositionRef.current.x === x && lastPositionRef.current.y === y) {
       return;
     }
-    lastPositionRef.current = { x, y };
+    lastPositionRef.current.x = x;
+    lastPositionRef.current.y = y;
 
     // Read the container rect only once the pointer has actually moved —
     // getBoundingClientRect() forces a layout, so doing it every frame forever
     // was the real cost here.
     const containerRect = containerRef.current.getBoundingClientRect();
 
-    // Fast path: pointer is nowhere near the label, so every letter is already
-    // at its resting weight. Writing 17 style properties per mouse move to
-    // recompute the same value is pure waste.
+    // `x` and `y` from useMousePositionRef are already relative to `containerRef`
+    // (0..width, 0..height), so compare against container dimensions rather than
+    // viewport `top`/`left`.
     const outsideReach =
-      x < containerRect.left - radius ||
-      x > containerRect.right + radius ||
-      y < containerRect.top - radius ||
-      y > containerRect.bottom + radius;
+      x < -radius ||
+      x > containerRect.width + radius ||
+      y < -radius ||
+      y > containerRect.height + radius;
     if (outsideReach) {
       if (!lastPositionRef.current.outside) {
         lastPositionRef.current.outside = true;
